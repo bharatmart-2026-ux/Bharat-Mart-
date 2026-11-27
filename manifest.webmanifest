@@ -1,0 +1,10 @@
+{
+  "name": "BHARAT MART",
+  "short_name": "Bharat Mart",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#155eef",
+  "description": "BHARAT MART शुरुआती marketplace demo",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

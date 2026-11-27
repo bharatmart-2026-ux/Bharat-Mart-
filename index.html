@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#155eef">
+  <title>BHARAT MART</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#182230}
+    header{background:#155eef;color:white;padding:18px 16px}header h1{margin:0;font-size:24px}
+    header p{margin:6px 0 0;font-size:14px}.wrap{max-width:900px;margin:auto;padding:16px}
+    input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;margin-bottom:14px}
+    .cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+    button{border:0;border-radius:9px;padding:10px 13px;background:#e5edff;color:#1747a6;font-weight:600}
+    button.active{background:#155eef;color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+    .item{background:white;border-radius:13px;padding:14px;box-shadow:0 2px 9px #10182812}
+    .emoji{font-size:38px}.item h3{font-size:16px;margin:8px 0}.price{font-weight:bold;margin:8px 0}
+    .cart{background:white;border-radius:12px;padding:14px;margin-top:18px}
+    .muted{color:#667085;font-size:13px}
+  </style>
+</head>
+<body>
+<header><h1>🇮🇳 BHARAT MART</h1><p>भारत का अपना ऑनलाइन बाज़ार — शुरुआती डेमो</p></header>
+<main class="wrap">
+  <input id="search" placeholder="उत्पाद खोजें..." aria-label="उत्पाद खोजें">
+  <div class="cats" id="cats"></div>
+  <section class="grid" id="products"></section>
+  <section class="cart"><h2>आपकी टोकरी: <span id="count">0</span></h2><div id="cart"></div><p class="muted">यह केवल शुरुआती डेमो है। अभी असली ऑर्डर, भुगतान या डिलीवरी नहीं होती।</p></section>
+</main>
+<script>
+const items=[
+ {name:"कॉटन टी-शर्ट",cat:"कपड़े",price:399,emoji:"👕"},
+ {name:"स्पोर्ट्स शूज़",cat:"जूते",price:899,emoji:"👟"},
+ {name:"वायरलेस ईयरबड्स",cat:"इलेक्ट्रॉनिक्स",price:1299,emoji:"🎧"},
+ {name:"स्टील पानी बोतल",cat:"घर",price:249,emoji:"🥤"},
+ {name:"बैकपैक",cat:"बैग",price:699,emoji:"🎒"},
+ {name:"टेबल लैंप",cat:"घर",price:499,emoji:"💡"}
+];
+let selected="सभी",cart=[];
+const cats=document.getElementById("cats"),products=document.getElementById("products");
+function renderCats(){["सभी",...new Set(items.map(x=>x.cat))].forEach(c=>{let b=document.createElement("button");b.textContent=c;b.className=c===selected?"active":"";b.onclick=()=>{selected=c;render()};cats.append(b)})}
+function render(){cats.innerHTML="";renderCats();let q=document.getElementById("search").value.toLowerCase();products.innerHTML="";
+items.filter(x=>(selected==="सभी"||x.cat===selected)&&x.name.toLowerCase().includes(q)).forEach(x=>{let d=document.createElement("article");d.className="item";d.innerHTML=`<div class="emoji">${x.emoji}</div><h3>${x.name}</h3><div class="price">₹${x.price}</div><button>टोकरी में जोड़ें</button>`;d.querySelector("button").onclick=()=>{cart.push(x);renderCart()};products.append(d)})}
+function renderCart(){document.getElementById("count").textContent=cart.length;document.getElementById("cart").textContent=cart.map(x=>x.name).join(", ")||"अभी टोकरी खाली है।"}
+document.getElementById("search").addEventListener("input",render);render();renderCart();
+if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
